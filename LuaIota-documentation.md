@@ -10,7 +10,7 @@ Some iotas may be restricted from deserialization by config, or processed throug
 - [ComputerCraft vectors](https://tweaked.cc/module/vector.html) are detected as tables only having x, y, z components and converted to vector iotas.
 
 ## Iota deserialization restriction
-All unknown iota types are restricted by default. (Will later change by config)
+All unknown iota types are restricted by default. This can be changed with `Allow Deserialization of Unknown Iota Types` setting.
 
 Restricted iotas appear as Garbage in the stack.
 
@@ -52,3 +52,10 @@ If given iota type is allowed to deserize, it uses regular `IotaType.TYPED_CODEC
 Iota validator is simmilar to [`IotaType.validate(Iota, ServerLevel)`](https://github.com/FallingColors/HexMod/blob/a2e2b5fc7a8a78c080938d1a380bda0e3d174125/Common/src/main/java/at/petrak/hexcasting/api/casting/iota/IotaType.java#L62), but returns another iota instead as processing result.
 
 To register one, use [`HexCCAPI.registerIotaDeserializationValidator`](https://github.com/alexyzer/HexCC/blob/f93f8a14bd474cc9707d675c989fc7c621d151a6/common/src/main/java/alexyzer/hexcc/HexCCAPI.java#L12).
+
+##Built-in validators
+- EntityIota containing player reference will turn into GarbageIota unless `Allow Deserialization of Player Iotas` setting is true.
+- Contents of ListIota will be validated.
+- PatternIota containing back-turns will turn into GarbageIota unless `Allow Deserialization of Invalid Pattern Iotas` setting is true.
+- ContinuationIota's frames will be inspected and validated. ContinuationIota containing non-vanilla frames will turn into GarbageIota.
+  - ContinuationIota validator extension is planned.
