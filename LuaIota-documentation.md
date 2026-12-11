@@ -3,11 +3,12 @@ Iotas are represented as tables produced by serializing Iotas using lua types.
 
 Some iotas may be restricted from deserialization by config, or processed through a validator registered through an API.
 
-## Automatically converted lua types
-- Numbers, booleans, null are converted to appropriate iotas.
+## Automatically converted Lua types
+- Number, boolean and nil primitives are converted between to and from number, boolean and null iotas.
 - TODO: strings should be converted to appropriate iota implementation, if available.
-- Lua lists (sequences) are converted to List Iotas, each element inside the list is parsed recursively.
-- [ComputerCraft vectors](https://tweaked.cc/module/vector.html) are detected as tables only having x, y, z components and converted to vector iotas.
+- List iotas are converted to and from Lua tables with optinal 'n' field for lists containing null iotas.
+  - If 'n' not present, mod attempts to reconstruct the table, accounting for holes between keys.
+- Vector iotas are converted to and from [ComputerCraft vectors](https://tweaked.cc/module/vector.html) as tables only having x, y, z components.
 
 ## Iota deserialization restriction
 All unknown iota types are restricted by default. This can be changed with `Allow Deserialization of Unknown Iota Types` setting.
